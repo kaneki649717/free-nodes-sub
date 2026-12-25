@@ -415,7 +415,6 @@ def build(v2_proxies, zh_proxies):
     cfg["rules"] = ["GEOSITE,CN,DIRECT", "GEOIP,CN,DIRECT", f"MATCH,{GROUP_FINAL}"]
 
     meta = {
-        "updated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total": len(proxies),
         "by_source": dict(collections.Counter(s for s, _ in merged)),
         "by_type": dict(collections.Counter(p["type"] for p in proxies)),
@@ -446,6 +445,18 @@ def main() -> int:
     changed = old != text
     if changed:
         OUT_YAML.write_text(text, encoding="utf-8", newline="\n")
+    prev = {}
+    if OUT_META.exists():
+        try:
+            prev = json.loads(OUT_META.read_text(encoding="utf-8")) or {}
+        except Exception:  # noqa: BLE001
+            prev = {}
+    if changed or not prev.get("updated_utc"):
+        meta["updated_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    else:
+        meta["updated_utc"] = prev["updated_utc"]
+    # keep a stable key order: updated_utc first
+    meta = {"updated_utc": meta.pop("updated_utc"), **meta}
     meta["sha256"] = hashlib.sha256(text.encode()).hexdigest()
     OUT_META.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
