@@ -2,7 +2,8 @@ name: refresh-sub
 
 on:
   schedule:
-    - cron: "17,47 * * * *"
+    - cron: "17 * * * *"
+    - cron: "47 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -42,3 +43,10 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Purge jsDelivr cache
+        if: always()
+        continue-on-error: true
+        run: |
+          for f in sub.yaml meta.json; do
+            curl -fsS -m 20 "https://purge.jsdelivr.net/gh/kaneki649717/free-nodes-sub@main/$f" >/dev/null || true
+          done
