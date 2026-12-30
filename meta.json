@@ -1,22 +1,22 @@
 {
-  "updated_utc": "2026-12-30T16:30:37Z",
-  "total": 42,
+  "updated_utc": "2026-12-30T18:06:32Z",
+  "total": 52,
   "by_source": {
     "free-nodes": 20,
-    "zhuhai.uk": 22
+    "zhuhai.uk": 32
   },
   "by_type": {
-    "hysteria2": 2,
-    "vless": 9,
+    "hysteria2": 4,
+    "vless": 8,
     "ss": 10,
-    "http": 17,
-    "socks5": 3,
-    "vmess": 1
+    "http": 24,
+    "socks5": 4,
+    "vmess": 2
   },
-  "duplicates_removed": 8,
+  "duplicates_removed": 3,
   "upstream": {
     "v2rayfree_raw": 20,
-    "zhuhaiuk_raw": 30
+    "zhuhaiuk_raw": 35
   },
-  "sha256": "4084d2c069751ef08d81fddf10956d424cc1cb2cda092531f71f4abbf50dc9a1"
+  "sha256": "a237ec283a1b25684fb56f4337c38fb1e3f9143ae5565ef7c969adcb3b68a627"
 }
