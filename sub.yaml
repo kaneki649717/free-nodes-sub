@@ -145,52 +145,28 @@ sniffer:
       - 443
       - 8443
 proxies:
-- name: US VLESS-01 | free-nodes
-  type: vless
-  server: 69.5.52.206
-  port: 2053
-  uuid: 980214a9-5ba0-4d61-841c-121cd46fab66
+- name: GB VMESS-01 | free-nodes
+  type: vmess
+  server: 120.48.133.162
+  port: 10086
+  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
+  alterId: 0
+  cipher: auto
   udp: true
-  tls: true
-  reality-opts:
-    public-key: DAFtorn8bHNlC-bhoh_9lht6zx5jPRxDuJVXNFpQjGY
-    short-id: 758126c639af0a43
-  servername: www.microsoft.com
-  client-fingerprint: chrome
-  flow: xtls-rprx-vision
-- name: US VLESS-02 | free-nodes
-  type: vless
-  server: 151.101.1.242
-  port: 443
-  uuid: 9b733a43-cf91-4ba0-bd76-6ca8b42e827a
-  udp: true
-  tls: true
-  servername: piracy-android.video-streams.org
-  client-fingerprint: firefox
   network: ws
   ws-opts:
-    path: /ws
-    headers:
-      Host: piracy-android.video-streams.org
-- name: US VLESS-03 | free-nodes
-  type: vless
-  server: minimize-evenness.cdn-content.com
-  port: 443
-  uuid: 72a258a9-281d-41ae-a9d9-2247064923e0
+    path: /
+- name: JP HY2-02 | free-nodes
+  type: hysteria2
+  server: 38.47.105.5
+  port: 8443
+  password: vps_hy2_password_2026
   udp: true
-  tls: true
-  servername: minimize-evenness.cdn-content.com
-  client-fingerprint: chrome
-  alpn:
-  - http/1.1
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: minimize-evenness.cdn-content.com
-- name: GB VLESS-04 | free-nodes
+  sni: bing.com
+  skip-cert-verify: true
+- name: GB VLESS-03 | free-nodes
   type: vless
-  server: 207.210.103.16
+  server: 84.75.165.25
   port: 52014
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
   udp: true
@@ -199,95 +175,93 @@ proxies:
     public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
     short-id: d4b7e8c1a9f2b3e5
   servername: cloudflare.com
-  client-fingerprint: random
+  client-fingerprint: firefox
   flow: xtls-rprx-vision
-- name: DE VLESS-05 | free-nodes
+- name: GB VLESS-04 | free-nodes
   type: vless
-  server: 48.102.236.10
+  server: 141.0.187.228
   port: 2083
-  uuid: e0e7d2a0-e6a7-4d36-9d47-9c294ee7f072
+  uuid: 71b9b927-f2bd-4443-bd61-85518410be69
   udp: true
   tls: true
   servername: speedtestmark.com
   client-fingerprint: chrome
-  alpn:
-  - http/1.1
   network: ws
   ws-opts:
     path: /vless-ws
     headers:
       Host: speedtestmark.com
-- name: DE SS-06 | free-nodes
+- name: DE SS-05 | free-nodes
   type: ss
   server: 202.50.253.45
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-07 | free-nodes
+- name: DE SS-06 | free-nodes
   type: ss
   server: 202.50.253.36
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-08 | free-nodes
+- name: DE SS-07 | free-nodes
   type: ss
   server: 202.50.253.90
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-09 | free-nodes
+- name: DE SS-08 | free-nodes
   type: ss
   server: 202.50.253.27
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-10 | free-nodes
+- name: DE SS-09 | free-nodes
   type: ss
   server: 202.50.253.63
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-11 | free-nodes
+- name: DE SS-10 | free-nodes
   type: ss
   server: 202.50.253.54
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-12 | free-nodes
+- name: DE SS-11 | free-nodes
   type: ss
   server: 202.50.253.72
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-13 | free-nodes
+- name: DE SS-12 | free-nodes
   type: ss
   server: 202.50.253.99
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-14 | free-nodes
+- name: DE SS-13 | free-nodes
   type: ss
   server: 202.50.253.81
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: DE SS-15 | free-nodes
+- name: DE SS-14 | free-nodes
   type: ss
   server: 202.50.253.18
   port: 19999
   cipher: aes-256-gcm
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   udp: true
-- name: US VLESS-16 | free-nodes
+- name: US VLESS-15 | free-nodes
   type: vless
   server: 104.160.44.254
   port: 443
@@ -300,7 +274,7 @@ proxies:
   servername: portal.citygrainla.com
   client-fingerprint: firefox
   flow: xtls-rprx-vision
-- name: US VLESS-17 | free-nodes
+- name: US VLESS-16 | free-nodes
   type: vless
   server: 107.172.214.195
   port: 443
@@ -312,7 +286,7 @@ proxies:
   servername: academy.nvidia.com
   client-fingerprint: firefox
   flow: xtls-rprx-vision
-- name: HK VLESS-18 | free-nodes
+- name: HK VLESS-17 | free-nodes
   type: vless
   server: 152.175.6.229
   port: 31884
@@ -321,7 +295,7 @@ proxies:
   tls: true
   servername: hk010.zestapp778.com
   client-fingerprint: chrome
-- name: US VLESS-19 | free-nodes
+- name: US VLESS-18 | free-nodes
   type: vless
   server: swedenafteraventura.space
   port: 443
@@ -333,7 +307,7 @@ proxies:
   servername: swedenafteraventura.space
   client-fingerprint: chrome
   flow: xtls-rprx-vision
-- name: SG VLESS-20 | free-nodes
+- name: SG VLESS-19 | free-nodes
   type: vless
   server: 43.163.112.174
   port: 443
@@ -378,16 +352,6 @@ proxies:
   username: brd-customer-hl_6ebcf69b-zone-isp_proxy1-ip-31.204.14.6
   password: 8wztpn3p074b
   tls: true
-- name: CN - zhuhai.uk
-  type: vmess
-  server: 120.48.133.162
-  port: 10086
-  uuid: 44e4b174-fc3d-44da-94c5-4ef12ddedd33
-  alterId: 0
-  cipher: auto
-  network: ws
-  ws-opts:
-    path: /
 - name: US - zhuhai.uk 03
   type: http
   server: brd.superproxy.io
@@ -461,13 +425,6 @@ proxies:
   port: 443
   tls: true
   skip-cert-verify: true
-- name: JP - zhuhai.uk
-  type: hysteria2
-  server: 38.47.105.5
-  port: 8443
-  password: vps_hy2_password_2026
-  sni: bing.com
-  skip-cert-verify: true
 - name: NL - zhuhai.uk 05
   type: http
   server: 84.17.47.147
@@ -526,43 +483,17 @@ proxies:
   username: brd-customer-hl_e2925ee9-zone-isp_proxy1-ip-96.126.154.158
   password: 0wej8982xiek
   tls: true
-- name: NO - zhuhai.uk 01
-  type: vless
-  server: 84.75.165.25
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  udp: true
-  network: tcp
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  client-fingerprint: firefox
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-- name: NL - zhuhai.uk 01
-  type: vless
-  server: 141.0.187.228
-  port: 2083
-  uuid: 71b9b927-f2bd-4443-bd61-85518410be69
-  udp: true
-  network: ws
-  tls: true
-  servername: speedtestmark.com
-  client-fingerprint: chrome
-  ws-opts:
-    path: /vless-ws
 proxy-groups:
 - name: 🚀 节点选择
   type: select
   proxies:
   - ⚡ 自动选择
   - DIRECT
-  - US VLESS-01 | free-nodes
-  - US VLESS-02 | free-nodes
-  - US VLESS-03 | free-nodes
+  - GB VMESS-01 | free-nodes
+  - JP HY2-02 | free-nodes
+  - GB VLESS-03 | free-nodes
   - GB VLESS-04 | free-nodes
-  - DE VLESS-05 | free-nodes
+  - DE SS-05 | free-nodes
   - DE SS-06 | free-nodes
   - DE SS-07 | free-nodes
   - DE SS-08 | free-nodes
@@ -572,18 +503,16 @@ proxy-groups:
   - DE SS-12 | free-nodes
   - DE SS-13 | free-nodes
   - DE SS-14 | free-nodes
-  - DE SS-15 | free-nodes
+  - US VLESS-15 | free-nodes
   - US VLESS-16 | free-nodes
-  - US VLESS-17 | free-nodes
-  - HK VLESS-18 | free-nodes
-  - US VLESS-19 | free-nodes
-  - SG VLESS-20 | free-nodes
+  - HK VLESS-17 | free-nodes
+  - US VLESS-18 | free-nodes
+  - SG VLESS-19 | free-nodes
   - US - zhuhai.uk
   - NL - zhuhai.uk
   - NL - zhuhai.uk 02
   - GB - zhuhai.uk
   - US - zhuhai.uk 02
-  - CN - zhuhai.uk
   - US - zhuhai.uk 03
   - US - zhuhai.uk 04
   - US - zhuhai.uk 05
@@ -595,7 +524,6 @@ proxy-groups:
   - NL - zhuhai.uk 04
   - PL - zhuhai.uk
   - ID - zhuhai.uk
-  - JP - zhuhai.uk
   - NL - zhuhai.uk 05
   - JP - zhuhai.uk 02
   - JP - zhuhai.uk 03
@@ -605,8 +533,6 @@ proxy-groups:
   - KR - zhuhai.uk
   - SG - zhuhai.uk
   - SG - zhuhai.uk 02
-  - NO - zhuhai.uk 01
-  - NL - zhuhai.uk 01
 - name: ⚡ 自动选择
   type: url-test
   url: https://www.gstatic.com/generate_204
@@ -614,11 +540,11 @@ proxy-groups:
   tolerance: 50
   lazy: false
   proxies:
-  - US VLESS-01 | free-nodes
-  - US VLESS-02 | free-nodes
-  - US VLESS-03 | free-nodes
+  - GB VMESS-01 | free-nodes
+  - JP HY2-02 | free-nodes
+  - GB VLESS-03 | free-nodes
   - GB VLESS-04 | free-nodes
-  - DE VLESS-05 | free-nodes
+  - DE SS-05 | free-nodes
   - DE SS-06 | free-nodes
   - DE SS-07 | free-nodes
   - DE SS-08 | free-nodes
@@ -628,18 +554,16 @@ proxy-groups:
   - DE SS-12 | free-nodes
   - DE SS-13 | free-nodes
   - DE SS-14 | free-nodes
-  - DE SS-15 | free-nodes
+  - US VLESS-15 | free-nodes
   - US VLESS-16 | free-nodes
-  - US VLESS-17 | free-nodes
-  - HK VLESS-18 | free-nodes
-  - US VLESS-19 | free-nodes
-  - SG VLESS-20 | free-nodes
+  - HK VLESS-17 | free-nodes
+  - US VLESS-18 | free-nodes
+  - SG VLESS-19 | free-nodes
   - US - zhuhai.uk
   - NL - zhuhai.uk
   - NL - zhuhai.uk 02
   - GB - zhuhai.uk
   - US - zhuhai.uk 02
-  - CN - zhuhai.uk
   - US - zhuhai.uk 03
   - US - zhuhai.uk 04
   - US - zhuhai.uk 05
@@ -651,7 +575,6 @@ proxy-groups:
   - NL - zhuhai.uk 04
   - PL - zhuhai.uk
   - ID - zhuhai.uk
-  - JP - zhuhai.uk
   - NL - zhuhai.uk 05
   - JP - zhuhai.uk 02
   - JP - zhuhai.uk 03
@@ -661,8 +584,6 @@ proxy-groups:
   - KR - zhuhai.uk
   - SG - zhuhai.uk
   - SG - zhuhai.uk 02
-  - NO - zhuhai.uk 01
-  - NL - zhuhai.uk 01
 - name: 🐟 漏网之鱼
   type: select
   proxies:
